@@ -8,7 +8,7 @@ This repository is the **back end / API layer**. The front-end page is built sep
 
 ## What it does
 
-- **Gemini API integration** (`lib/gemini.js`) using `gemini-2.5-flash` over the official REST `generateContent` endpoint with structured JSON output. The API key is read **only** from the `GEMINI_API_KEY` environment variable on the server, never hard-coded, never sent to the browser, never logged.
+- **Gemini API integration** (`lib/gemini.js`) using `gemini-3.5-flash-lite` over the official REST `generateContent` endpoint with structured JSON output. The API key is read **only** from the `GEMINI_API_KEY` environment variable on the server, never hard-coded, never sent to the browser, never logged.
 - **Prompt design** (`lib/prompts.js`) for "Future You": warm, steady, remembers the user's resolution, exactly **one small mission per day** (with a hard-day minimum), and **no shame on slips**. A missed day is treated as data, not failure.
 - **State persistence** (`public/engine.js`) in the browser's `localStorage`: resolution, vision board, daily missions, check-ins, chat history, and the sealed letter. The server is stateless, so no database or paid storage is needed.
 - **Graceful free-tier behavior**: brief 429/503 rate limits retry, then fall back to a clearly labeled `mode: "offline-fallback"` response so the demo keeps working. Set `GEMINI_API_KEY` for real Gemini responses.
@@ -36,7 +36,7 @@ Optional environment variables:
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `GEMINI_API_KEY` | *(required for Gemini)* | Free-tier key, server-side only |
-| `GEMINI_MODEL` | `gemini-2.5-flash` | Model ID to use |
+| `GEMINI_MODEL` | `gemini-3.5-flash-lite` | Model ID to use |
 | `PORT` | `3000` | Server port |
 | `HOST` | `127.0.0.1` | Bind host (`0.0.0.0` if needed) |
 
@@ -118,7 +118,7 @@ dear-2027/
 
 Solo submission for the **Build the Future with the Gemini API** hackathon (deadline Jan 10, 2027). Built with the free Gemini tier only. No API key, credential, or secret is committed to this repository.
 
-**Verification status:** the code has been syntax-checked and smoke-tested locally against the offline fallback endpoints. Live Gemini responses have **not** been verified by this build agent — Mewsa must test the live flow with a real `GEMINI_API_KEY` before it is considered working.
+**Verification status:** syntax check (`npm run check`), offline smoke test (`node tests/smoke.js`), and a live end-to-end Gemini run all passed on Jan 1, 2027. With a real `GEMINI_API_KEY` set, `GET /api/health` returned `mode: "gemini"` and all four `POST` endpoints (`/api/vision-board`, `/api/chat`, `/api/daily-mission`, `/api/seal-letter`) returned HTTP 200 with `mode: "gemini"`, valid structured JSON matching the documented shapes, and no key leakage.
 
 ## License
 
