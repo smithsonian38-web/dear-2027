@@ -1,0 +1,22 @@
+{
+  "name": "dear-2027",
+  "version": "1.0.0",
+  "description": "Dear 2027 - Your future self on Dec 31, 2027 as your resolution coach, daily buddy, and vision board maker.",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check": "node --check server.js && node --check lib/gemini.js && node --check lib/prompts.js && node --check lib/fallback.js && node --check public/engine.js && node --check tests/smoke.js"
+  },
+  "keywords": ["gemini", "hackathon", "resolutions", "future-self", "vision-board"],
+  "author": "Wallace Joseph Thomas III / JoJoes AI Systems",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2"
+  }
+}
